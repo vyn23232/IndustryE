@@ -105,7 +105,6 @@ const CartPage = ({ cart, updateQuantity, removeFromCart, isAuthenticated, user 
       <div className="cart-container">
         <div className="cart-header">
           <h2>Shopping Cart</h2>
-          <p className="cart-count">{cart.length} {cart.length === 1 ? 'item' : 'items'} in your cart</p>
         </div>
         
         <div className="cart-items">
@@ -135,7 +134,7 @@ const CartPage = ({ cart, updateQuantity, removeFromCart, isAuthenticated, user 
           <h3>Order Summary</h3>
           <div className="summary-row">
             <span>Subtotal</span>
-            <span>₱ {calculateTotal().toFixed(2)}</span>
+            <span>₱ {calculateTotal().toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
           </div>
           <div className="summary-row">
             <span>Shipping</span>
@@ -143,7 +142,7 @@ const CartPage = ({ cart, updateQuantity, removeFromCart, isAuthenticated, user 
           </div>
           <div className="summary-total">
             <span>Total</span>
-            <span>₱ {calculateTotal().toFixed(2)}</span>
+            <span>₱ {calculateTotal().toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
           </div>
           
           {isAuthenticated ? (
